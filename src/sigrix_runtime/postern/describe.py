@@ -113,7 +113,7 @@ _INPUT_TYPES = ("text", "number", "select")
 # disagreeing about which tools are dangerous is the mirrored-constant
 # failure with a safety field in it, so there is one list and it lives
 # beside the sandbox that implements it.
-WRITE_TOOLS = frozenset({"file_write", "web_search", "serper_search"})
+WRITE_TOOLS = frozenset({"file_write", "web_search"})
 
 _ENV_LINE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)=")
 _ENV_COMMENT = re.compile(r"^#\s*([A-Za-z_][A-Za-z0-9_]*)\s*[—–-]\s*(.*)$")

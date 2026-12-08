@@ -6,6 +6,23 @@ described in `VERSIONING.md`.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-08
+
+The `serper_search` tool is retired. Serper was dropped as a search provider
+on 2026-11-22, and no stored listing declares the tool. A form that still
+names it is now refused like any other tool the runner does not know. This is
+a removal, so under `VERSIONING.md` it would be MAJOR; while the project is
+0.x a MINOR may carry it, and this entry says so.
+
+### Removed
+
+- `serper_search` is no longer a supported tool. `load_config` refuses an
+  agent that lists it with `unsupported tool 'serper_search'`, as it does for
+  any unknown tool, and `build_tools` no longer constructs `SerperDevTool`.
+  `describe` no longer lists it among `write_tools`. Breaking for any bundle
+  that declared it: move it to `web_search` or drop it. `SERPER_API_KEY` is
+  no longer read by anything here.
+
 ## [0.4.0] - 2026-11-08
 
 A run counts the model calls it has made: each reading a stream sends after

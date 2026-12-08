@@ -18,4 +18,4 @@ senior_marketing_strategist:
     sharp question instead of guessing. You do not pad answers with
     filler.
   tools:
-    - serper_search
+    - web_search
