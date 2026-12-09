@@ -82,7 +82,7 @@ def test_tool_refs_are_deduplicated_and_ordered(tmp_path: Path) -> None:
               goal: 'g'
               backstory: 'b'
               tools:
-                - serper_search
+                - web_search
                 - file_read
             b:
               role: 'B'
@@ -104,7 +104,31 @@ def test_tool_refs_are_deduplicated_and_ordered(tmp_path: Path) -> None:
         """,
     )
     config = loader.load_config(tmp_path / "config")
-    assert config.tool_refs == ["serper_search", "file_read", "file_write"]
+    assert config.tool_refs == ["web_search", "file_read", "file_write"]
+
+
+def test_retired_serper_search_tool_is_refused_as_unsupported(tmp_path: Path) -> None:
+    """Serper was dropped; a form still declaring it is refused like any unknown tool."""
+    _write_config(
+        tmp_path / "config",
+        agents_yaml="""
+            a:
+              role: 'A'
+              goal: 'g'
+              backstory: 'b'
+              tools:
+                - serper_search
+        """,
+        tasks_yaml="""
+            t:
+              description: 'd'
+              expected_output: 'o'
+              agent: a
+        """,
+    )
+    assert "serper_search" not in loader.SUPPORTED_TOOLS
+    with pytest.raises(loader.BundleConfigError, match="unsupported tool 'serper_search'"):
+        loader.load_config(tmp_path / "config")
 
 
 def test_missing_agents_yaml_is_error(tmp_path: Path) -> None:
@@ -469,7 +493,7 @@ def test_demo_marketing_strategist_loads(tmp_path: Path) -> None:
     config = loader.load_config(demo_config)
     assert len(config.agents) == 1
     assert config.agents[0].name == "senior_marketing_strategist"
-    assert config.tool_refs == ["serper_search"]
+    assert config.tool_refs == ["web_search"]
     assert config.process == "sequential"
 
 
@@ -494,7 +518,7 @@ def test_demo_product_launch_crew_is_the_tooled_sequential_flagship() -> None:
     chaining + deliverable files — output a pasted prompt cannot produce."""
     config = loader.load_config(_LAUNCH_DEMO_CONFIG)
     assert config.process == "sequential"
-    assert config.tool_refs == ["serper_search", "file_write"]
+    assert config.tool_refs == ["web_search", "file_write"]
     # Every downstream task consumes upstream output; the final assembly
     # task sees the whole chain.
     by_name = {t.name: t for t in config.tasks}

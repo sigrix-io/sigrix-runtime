@@ -59,10 +59,6 @@ def build_tools(tool_refs: list[str], workspace: Path) -> list[Any]:
             tools.append(_make_file_read_tool(workspace))
         elif ref == "file_write":
             tools.append(_make_file_write_tool(workspace))
-        elif ref == "serper_search":
-            from crewai_tools import SerperDevTool
-
-            tools.append(SerperDevTool())
         elif ref == "web_search":
             from crewai_tools import WebsiteSearchTool
 

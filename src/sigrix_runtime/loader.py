@@ -16,7 +16,7 @@ from typing import Any
 
 import yaml
 
-SUPPORTED_TOOLS = frozenset({"file_read", "file_write", "web_search", "serper_search"})
+SUPPORTED_TOOLS = frozenset({"file_read", "file_write", "web_search"})
 SUPPORTED_PROCESSES = frozenset({"sequential", "hierarchical", "parallel"})
 
 PROCESS_KEY = "_process"

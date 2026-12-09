@@ -92,6 +92,11 @@ def test_build_tools_rejects_unsupported_tool(workspace: Path) -> None:
         sandbox.build_tools(["shell_exec"], workspace=workspace)
 
 
+def test_build_tools_rejects_retired_serper_search(workspace: Path) -> None:
+    with pytest.raises(ValueError, match="unsupported tool"):
+        sandbox.build_tools(["serper_search"], workspace=workspace)
+
+
 def test_build_tools_creates_workspace_if_missing(tmp_path: Path) -> None:
     ws = tmp_path / "does-not-exist-yet"
     sandbox.build_tools([], workspace=ws)
